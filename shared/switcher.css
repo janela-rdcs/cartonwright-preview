@@ -1,0 +1,65 @@
+.cw-switch {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  pointer-events: none;
+}
+.cw-switch * { pointer-events: auto; }
+.cw-switch-toggle,
+.cw-switch-nav a {
+  appearance: none;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  background: rgba(255, 255, 255, 0.86);
+  color: #1a1a1a;
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 10px;
+  line-height: 1;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cw-switch-toggle { font-weight: 600; }
+.cw-switch-nav {
+  display: none;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.cw-switch.is-open .cw-switch-nav { display: flex; flex-wrap: wrap; justify-content: center; max-width: min(92vw, 640px); }
+.cw-switch-nav a[aria-current="page"] {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+body.receipt-open .cw-switch,
+body.is-grid .cw-switch,
+body:has(#drawer:not([hidden])) .cw-switch,
+body:has(#index-panel:not([hidden])) .cw-switch {
+  display: none;
+}
+@media (max-width: 720px) {
+  .cw-switch {
+    left: auto;
+    right: 10px;
+    bottom: 10px;
+    transform: none;
+  }
+  .cw-switch.is-open {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  .cw-switch-toggle, .cw-switch-nav a { font-size: 9px; padding: 7px 8px; }
+}

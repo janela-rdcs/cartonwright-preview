@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#EAEAE8" />
+    <meta name="description" content="Cartonwright OFFLINE spatial carton cluster for Albury Wodonga packaging." />
+    <title>Cartonwright — OFFLINE spatial cluster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./offline.css" />
+    <link rel="stylesheet" href="../shared/switcher.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="top-left">
+        <svg class="qr" viewBox="0 0 29 29" aria-hidden="true">
+          <rect width="29" height="29" fill="#EAEAE8" />
+          <path fill="#111" d="M1 1h9v9H1zm2 2v5h5V3zm11-2h2v2h-2zm4 0h2v4h-2zm4 0h6v6h-2V3h-4zm-8 4h2v2h-2zm6 2h2v2h-2zM1 13h2v2H1zm4 0h3v2H5zm6 0h2v4h-2zm4 0h4v2h-4zm6 0h2v2h-2zm4 0h3v2h-3zM1 17h2v2H1zm6 0h2v4H7zm4 0h3v2h-3zm6 0h2v2h-2zm4 0h6v2h-6zM1 21h9v7H1zm2 2v3h5v-3zm11-2h2v2h-2zm4 2h2v4h-2zm4-2h2v2h-2zm4 0h2v6h-2zm-8 4h3v2h-3zm8 2h2v2h-2z" />
+        </svg>
+        <span class="micro">ALBURY / WODONGA · BORDER</span>
+      </div>
+      <p class="wordmark">CARTONWRIGHT</p>
+      <div class="top-right">
+        <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="micro batt">SLIP BATT</span>
+        <button class="slip-btn" id="open-slip" type="button">SLIP (<span id="slip-count">00</span>)</button>
+      </div>
+    </header>
+
+    <button class="edge-tab left" id="open-index" type="button">INDEX</button>
+    <button class="edge-tab right" id="open-grid" type="button">GRID</button>
+
+    <main class="stage" id="stage">
+      <p class="look-kicker" id="look-kicker">01 / 09</p>
+      <h1 class="look-title" id="look-title">01. RSC STACK</h1>
+      <div class="cluster" id="cluster"></div>
+      <div class="hotspots" id="hotspots" hidden>
+        <button class="hotspot" data-hot="0" type="button">01</button>
+        <button class="hotspot" data-hot="1" type="button">02</button>
+        <button class="hotspot" data-hot="2" type="button">03</button>
+      </div>
+      <div class="tooltip" id="tooltip" hidden></div>
+      <p class="hint" id="hint">SCROLL TO CYCLE LOOKS · TAP A DOT TO READ THE SPEC</p>
+      <div class="stage-actions">
+        <button class="ghost" id="prev-look" type="button">PREV</button>
+        <button class="solid" id="inspect" type="button">INSPECT</button>
+        <button class="ghost" id="next-look" type="button">NEXT</button>
+      </div>
+    </main>
+
+    <section class="grid-view" id="grid-view" hidden>
+      <div class="grid-toolbar">
+        <div class="filters" id="filters"></div>
+        <div class="unit-toggle">
+          <button type="button" class="active" data-unit="mm">mm</button>
+          <button type="button" data-unit="cm">cm</button>
+        </div>
+        <button class="ghost" id="close-grid" type="button">BACK TO CLUSTER</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <aside class="index-panel" id="index-panel" hidden>
+      <p class="micro">LOOK INDEX</p>
+      <ol id="index-list"></ol>
+    </aside>
+
+    <footer class="dock" id="dock">
+      <div>
+        <p class="micro" id="dock-name">RSC STACK</p>
+        <p class="sku" id="dock-sku">CW-RSC-STACK</p>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="micro" id="dock-count">01 / 09</p>
+    </footer>
+
+    <div class="receipt-backdrop" id="receipt-backdrop" hidden></div>
+    <aside class="receipt" id="receipt" hidden>
+      <button class="receipt-close" id="close-receipt" type="button" aria-label="Close receipt">×</button>
+      <p class="micro">CARTONWRIGHT · ALBURY WODONGA</p>
+      <h2>PACKING SLIP</h2>
+      <p class="micro" id="receipt-drop">LOOK 01 · CW-RSC-STACK · ALBURY WODONGA</p>
+      <div class="serration" aria-hidden="true"></div>
+      <div id="receipt-lines"></div>
+      <div class="serration" aria-hidden="true"></div>
+      <div class="qty-row">
+        <span class="micro">QTY</span>
+        <button type="button" id="qty-minus">−</button>
+        <strong id="qty-val">1</strong>
+        <button type="button" id="qty-plus">+</button>
+      </div>
+      <p class="total-line">TOTAL <strong id="receipt-total">$0.00</strong></p>
+      <button class="solid block" id="add-slip" type="button">ADD TO SLIP</button>
+      <div class="docket-actions">
+        <button class="ghost" id="copy-brief" type="button">COPY BRIEF</button>
+        <button class="ghost" id="download-brief" type="button">DOWNLOAD .TXT</button>
+      </div>
+      <svg class="barcode" id="barcode" viewBox="0 0 220 42" aria-hidden="true"></svg>
+      <p class="micro thanks">THANK YOU FOR LOGGING OFF</p>
+    </aside>
+
+    <div class="legal-bar">
+      <a href="../terms.html">TERMS</a>
+      <a href="../privacy.html">PRIVACY</a>
+      <span>AUSTRALIAN LAW DRAFTS</span>
+    </div>
+
+    <script src="../shared/quote.js"></script>
+    <script src="./offline.js"></script>
+    <script src="../shared/switcher.js" data-base="../" data-current="offline"></script>
+  </body>
+</html>
