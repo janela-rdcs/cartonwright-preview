@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cartonwright</title>
+    <script>
+      (function () {
+        var known = {
+          range: 1,
+          finder: 1,
+          gifts: 1,
+          industries: 1,
+          about: 1,
+          guide: 1,
+          faq: 1,
+          shipping: 1,
+          returns: 1,
+          terms: 1,
+          privacy: 1,
+          contact: 1,
+        };
+        var parts = location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+        var route = "";
+        if (parts.length && known[parts[parts.length - 1]]) {
+          route = parts.pop();
+        } else if (parts.length && parts[parts.length - 1] !== "index.html") {
+          parts.pop();
+          route = "missing";
+        }
+        var base = parts.length ? "/" + parts.join("/") + "/" : "/";
+        location.replace(base + (route ? "#/" + route : "#/") + location.search);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Opening Cartonwright. <a href="./#/">Continue to the site</a>.</p>
+  </body>
+</html>

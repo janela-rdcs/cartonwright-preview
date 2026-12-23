@@ -6,34 +6,23 @@
     <title>Cartonwright</title>
     <script>
       (function () {
-        var known = {
-          range: 1,
-          finder: 1,
-          gifts: 1,
-          industries: 1,
-          about: 1,
-          guide: 1,
-          faq: 1,
-          shipping: 1,
-          returns: 1,
-          terms: 1,
-          privacy: 1,
-          contact: 1,
-        };
         var parts = location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
-        var route = "";
-        if (parts.length && known[parts[parts.length - 1]]) {
-          route = parts.pop();
-        } else if (parts.length && parts[parts.length - 1] !== "index.html") {
-          parts.pop();
-          route = "missing";
+        var last = parts[parts.length - 1] || "";
+        if (last === "v1" || parts.indexOf("v1") !== -1) {
+          location.replace("./v1/");
+          return;
         }
-        var base = parts.length ? "/" + parts.join("/") + "/" : "/";
-        location.replace(base + (route ? "#/" + route : "#/") + location.search);
+        var base = parts.length && last.indexOf(".") === -1 ? parts.slice(0, -1) : parts;
+        if (last.indexOf(".") !== -1) base = parts.slice(0, -1);
+        var prefix = base.length ? "/" + base.join("/") + "/" : "/";
+        if (location.pathname.indexOf("/cartonwright-preview") !== -1) {
+          prefix = "/cartonwright-preview/";
+        }
+        location.replace(prefix);
       })();
     </script>
   </head>
   <body>
-    <p>Opening Cartonwright. <a href="./#/">Continue to the site</a>.</p>
+    <p>Opening Cartonwright. <a href="./">Continue to the showroom</a>.</p>
   </body>
 </html>

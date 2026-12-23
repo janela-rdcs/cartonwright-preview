@@ -1,0 +1,9 @@
+Cartonwright preview files
+
+Upload index.html, 404.html, .nojekyll, the images folder and the looks folder to a GitHub repository, then turn on GitHub Pages from the main branch and the root folder.
+
+GitHub Pages terms restrict running an online business on Pages, so this upload is for a preview.
+The quote form needs a form service or a real mailto address before customers can send a request.
+
+The site works at a domain root and under a repository path such as /cartonwright/.
+Page links use addresses such as #/finder, so refreshing the browser keeps the same page.
