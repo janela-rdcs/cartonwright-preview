@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Cartonwright is a placeholder cardboard packaging showroom for Albury Wodonga. Explore cartons, pack a box, and draft a packing slip."
+    />
+    <meta name="theme-color" content="#f4efe6" />
+    <title>Cartonwright — Albury Wodonga carton showroom</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23181614'/%3E%3Cpath d='M7 12.5 16 8l9 4.5v11L16 28 7 23.5z' fill='none' stroke='%23e4c39a' stroke-width='1.6'/%3E%3Cpath d='M16 8v20M7 12.5 16 17l9-4.5' fill='none' stroke='%23e4c39a' stroke-width='1.6'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <nav class="nav-links" aria-label="Showroom">
+        <a href="#showroom">SHOWROOM</a>
+        <a href="#rail">BOX RAIL</a>
+        <a href="#builder">PACK BUILDER</a>
+        <a href="#estimator">ESTIMATOR</a>
+        <a href="./guide.html">GUIDE</a>
+      </nav>
+      <button class="slip-pill" id="open-slip" type="button">PACKING SLIP [<span id="slip-count">0</span>]</button>
+    </header>
+
+    <section class="story" id="showroom">
+      <div class="story-stage" id="story-stage">
+        <div class="wordmark" aria-hidden="true">CARTONWRIGHT</div>
+        <canvas id="stage" aria-label="Interactive 3D corrugated carton. Drag to spin."></canvas>
+        <div class="fallback" id="fallback">
+          <div>
+            <p class="kicker">Studio stills</p>
+            <div class="fallback-grid">
+              <img src="./images/hero/01-flat.webp" alt="Flat carton blank" />
+              <img src="./images/hero/03-open.webp" alt="Open carton" />
+              <img src="./images/hero/06-taped.webp" alt="Taped carton" />
+            </div>
+          </div>
+        </div>
+        <div class="chapter" id="chapter">
+          <p class="kicker" id="chapter-kicker">01 FLAT</p>
+          <h2 id="chapter-title">Die-cut blank</h2>
+        </div>
+        <div class="tickers" id="tickers">
+          <span>+44 ECT</span>
+          <span>275 lbs</span>
+          <span>100% Kerbside Recyclable</span>
+        </div>
+        <div class="hero-copy" id="hero-copy">
+          <p class="kicker">Albury Wodonga · placeholder studio</p>
+          <h1>Cartons with a spine.</h1>
+          <p>Drag the box. Scroll to fold, pack, seal and send it down the Hume.</p>
+          <div class="cta-row">
+            <a class="btn" href="#rail">Enter the box rail</a>
+            <a class="btn ghost" href="#estimator">Estimate a pallet</a>
+          </div>
+        </div>
+        <div class="gauge" id="gauge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" fill="#f7f1e6" stroke="none" />
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(24,22,20,.12)" stroke-width="8" />
+            <circle id="gauge-arc" cx="60" cy="60" r="50" fill="none" stroke="#3f6b58" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="120" transform="rotate(-90 60 60)" />
+            <line id="gauge-needle" x1="60" y1="60" x2="60" y2="22" stroke="#181614" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          <div class="readout"><div><strong>44 ECT</strong>crush</div></div>
+        </div>
+        <div class="shipped" id="shipped">
+          <div>
+            <p class="kicker">05 SHIPPED</p>
+            <h2>BUILT FOR THE HUME.<br />READY FOR EXPORT.</h2>
+            <div class="cta-row" style="justify-content:center">
+              <a class="btn" href="#estimator">Open estimator</a>
+              <a class="btn ghost" href="#rail">Browse the rail</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="story-exit" aria-hidden="true"></div>
+
+    <section class="section" id="rail">
+      <p class="kicker">Box rail</p>
+      <h2>A shelf of cartons.</h2>
+      <p class="lead">Hover a carton, then open it. Specs stay honest: millimetres, flute, wet or dry, domestic or export. Prices are indicative placeholders.</p>
+      <div class="rail-toolbar">
+        <div class="pill-switch" role="tablist" aria-label="Rail or grid">
+          <button type="button" class="active" data-view="rail">RAIL</button>
+          <button type="button" data-view="grid">GRID</button>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="unit-toggle">
+          <button type="button" class="active" data-unit="mm">mm</button>
+          <button type="button" data-unit="cm">cm</button>
+        </div>
+        <input class="search" id="search" type="search" placeholder="Search SKU or style" />
+      </div>
+      <div class="rail-wrap" id="rail-wrap">
+        <div class="rail" id="rail-track"></div>
+        <div class="spec-readout" id="rail-readout">Hover a carton for flute, size and journey.</div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="compare-tray" id="compare-tray"></div>
+    </section>
+
+    <section class="section builder" id="builder">
+      <p class="kicker">Pack it your way</p>
+      <h2>Drop the goods in. The board answers.</h2>
+      <p class="lead">Choose cargo and finishes. The carton thickens, sheens, or takes a gift lid, and the engineering readout updates.</p>
+      <div class="builder-stage">
+        <div class="card-col" id="item-cards"></div>
+        <div class="iso-wrap">
+          <div class="iso" id="iso-box">
+            <div class="iso-shadow"></div>
+            <div class="iso-carton">
+              <div class="iso-floor"></div>
+              <div class="iso-wall back"></div>
+              <div class="iso-wall left"></div>
+              <div class="iso-wall right"></div>
+              <div class="iso-wall front"></div>
+              <div class="iso-flap back"></div>
+              <div class="iso-flap left"></div>
+              <div class="iso-flap right"></div>
+              <div class="iso-flap front"></div>
+              <div class="iso-cells" id="iso-cells" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="iso-cargo" id="iso-cargo"></div>
+              <div class="iso-lid"></div>
+              <div class="iso-ribbon"></div>
+              <div class="iso-stamp">CARTONWRIGHT</div>
+            </div>
+            <p class="pack-badge" id="pack-badge">Open carton</p>
+          </div>
+        </div>
+        <div class="card-col" id="finish-cards"></div>
+      </div>
+      <div class="readout" id="build-readout">Select cargo to recommend a SKU.</div>
+      <div class="cta-row" style="margin-top:16px">
+        <button class="btn" id="add-build" type="button">ADD BUILD TO PACKING SLIP</button>
+      </div>
+    </section>
+
+    <section class="section estimator" id="estimator">
+      <p class="kicker">How much are you packing?</p>
+      <h2>A sentence, not a spreadsheet.</h2>
+      <p class="sentence" id="sentence"></p>
+      <div class="wave-slider" id="wave-slider">
+        <svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+          <path id="wave-path" fill="none" stroke="#c4a574" stroke-width="3"></path>
+        </svg>
+        <div class="wave-thumb" id="wave-thumb"></div>
+      </div>
+      <p class="meta" id="qty-label">120 cartons</p>
+      <div class="pallet" id="pallet" aria-label="Australian pallet layer diagram"></div>
+      <p class="lead" id="pallet-copy">Australian Standard pallet 1165 × 1165 mm.</p>
+      <button class="btn" id="add-estimate" type="button">Add Estimate to Packing Slip</button>
+    </section>
+
+    <footer class="site">
+      <div class="foot-grid">
+        <div>
+          <p class="kicker">Cartonwright</p>
+          <p>Placeholder packaging studio for Albury Wodonga, NSW / VIC. Demonstration only — GitHub Pages preview, not a trading site.</p>
+          <p class="placeholder">Legal name: [Legal entity name to be confirmed]<br />ABN: [ABN to be confirmed]<br />Address: [Street address to be confirmed]<br />Phone: [Phone to be confirmed]<br />Email: [Email to be confirmed]</p>
+        </div>
+        <div>
+          <p class="kicker">Guides</p>
+          <p><a href="./guide.html">Albury Wodonga &amp; Freight Guide</a></p>
+          <p><a href="./faq.html">Board &amp; Flute Guide / FAQ</a></p>
+          <p><a href="./v1/">Previous preview (v1)</a></p>
+        </div>
+        <div>
+          <p class="kicker">Legal drafts</p>
+          <p><a href="./terms.html">Terms &amp; Conditions</a></p>
+          <p><a href="./privacy.html">Privacy Policy</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="focus-layer" id="focus-layer">
+      <div class="focus-visual" id="focus-visual">
+        <img id="focus-image" alt="" />
+        <div class="hang-tag">
+          <div class="string"></div>
+          <div class="tag" id="hang-tag">SKU</div>
+        </div>
+      </div>
+      <aside class="spec-panel">
+        <p class="kicker" id="focus-sku">SKU</p>
+        <h3 id="focus-name">Carton</h3>
+        <p id="focus-summary"></p>
+        <p class="meta" id="focus-size"></p>
+        <div class="choice-row" id="size-pills"></div>
+        <div class="choice-row" id="qty-pills"></div>
+        <label class="chip"><input type="checkbox" id="custom-print" /> Custom print</label>
+        <div class="cta-row" style="margin-top:16px">
+          <button class="btn" id="add-focus" type="button">ADD TO PACKING SLIP</button>
+          <button class="btn ghost" id="close-focus" type="button">Back to rail</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="backdrop" id="backdrop"></div>
+    <aside class="slip" id="slip" aria-hidden="true">
+      <header>
+        <p class="kicker">Warehouse docket</p>
+        <h2 style="font-family:var(--display);margin:0">Packing slip</h2>
+      </header>
+      <div class="body">
+        <div class="docket" id="docket"></div>
+      </div>
+      <footer class="slip-actions">
+        <button class="btn" id="copy-brief" type="button">Copy Packing Brief</button>
+        <button class="btn ghost" id="download-slip" type="button">Download .txt Slip</button>
+        <button class="btn ghost" id="draft-email" type="button">Draft Quote Email</button>
+        <button class="btn ghost" id="close-slip" type="button">Close</button>
+      </footer>
+    </aside>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
