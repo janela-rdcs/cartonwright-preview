@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F6F3EE" />
+    <meta name="description" content="Cartonwright editorial packaging atelier for Albury Wodonga. Archive, floor plan and quote drawer." />
+    <title>Cartonwright — Editorial Calm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./editorial.css" />
+    <link rel="stylesheet" href="../shared/switcher.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#hero">Cartonwright</a>
+      <nav>
+        <a href="#archive">[ ARCHIVE ]</a>
+        <a href="#atelier">[ ATELIER ]</a>
+        <a href="#floor">[ FLOOR PLAN ]</a>
+      </nav>
+      <button type="button" id="open-quote">[ QUOTE ]</button>
+    </header>
+
+    <section class="hero" id="hero">
+      <img class="hero-photo" src="../inspo-assets/editorial-hero-flute-macro.webp" alt="Macro photograph of corrugated kraft flute" />
+      <div class="waves" aria-hidden="true">
+        <svg class="wave w1" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 150 C 160 40, 300 250, 500 130 S 820 20, 1080 140 S 1300 260, 1440 110 L1440 320 L0 320 Z"/></svg>
+        <svg class="wave w2" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 180 C 200 90, 360 260, 580 150 S 900 40, 1160 170 S 1340 250, 1440 140 L1440 320 L0 320 Z"/></svg>
+        <svg class="wave w3" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 210 C 180 140, 340 290, 560 180 S 900 80, 1180 200 S 1360 270, 1440 170 L1440 320 L0 320 Z"/></svg>
+      </div>
+      <div class="hero-copy">
+        <p class="stars" aria-hidden="true">✳</p>
+        <h1>Cartonwright</h1>
+        <p class="stars" aria-hidden="true">✳</p>
+        <a class="scroll-start" href="#floor">Scroll to start</a>
+      </div>
+    </section>
+
+    <section class="atelier" id="atelier">
+      <p class="kicker">Albury Wodonga facility</p>
+      <h2>A quiet floor for board, chill and gift.</h2>
+    </section>
+
+    <section class="floor" id="floor">
+      <div class="gallery">
+        <img id="room-photo" src="../inspo-assets/editorial-room-dispatch.webp" alt="Sunlit dispatch room with stacked dry cartons" />
+        <div class="caption">
+          <p class="kicker" id="room-index">01</p>
+          <h3 id="room-name">Dispatch &amp; Dry Cartons</h3>
+          <p id="room-meta">186 m² · 42 pallet capacity · RSC and mailer staging</p>
+        </div>
+        <div class="cycle">
+          <button type="button" id="prev-room" aria-label="Previous room">←</button>
+          <button type="button" id="next-room" aria-label="Next room">→</button>
+        </div>
+      </div>
+      <div class="plan-wrap">
+        <p class="kicker">Facility plan · AU pallet 1165 × 1165 mm</p>
+        <svg class="plan" id="plan" viewBox="0 0 640 420" role="img" aria-label="Cartonwright facility floor plan">
+          <rect class="wall" x="10" y="10" width="620" height="400" />
+          <rect class="hall" x="286" y="28" width="68" height="364" />
+          <rect class="hall" x="28" y="188" width="584" height="44" />
+          <g class="zone" data-room="0" tabindex="0">
+            <rect x="28" y="28" width="250" height="152" />
+            <circle cx="52" cy="52" r="12" />
+            <text class="num" x="47" y="56">1</text>
+            <text x="74" y="56">DISPATCH</text>
+            <text x="48" y="86">DRY CARTONS</text>
+          </g>
+          <g class="zone" data-room="1" tabindex="0">
+            <rect x="362" y="28" width="250" height="152" />
+            <circle cx="386" cy="52" r="12" />
+            <text class="num" x="381" y="56">2</text>
+            <text x="408" y="56">COOL-CHAIN</text>
+            <text x="382" y="86">WET BARRIER BAY</text>
+          </g>
+          <g class="zone" data-room="2" tabindex="0">
+            <rect x="28" y="240" width="250" height="152" />
+            <circle cx="52" cy="264" r="12" />
+            <text class="num" x="47" y="268">3</text>
+            <text x="74" y="268">GIFT &amp; PRINT</text>
+            <text x="48" y="298">ATELIER</text>
+          </g>
+          <g class="zone" data-room="3" tabindex="0">
+            <rect x="362" y="240" width="250" height="152" />
+            <circle cx="386" cy="264" r="12" />
+            <text class="num" x="381" y="268">4</text>
+            <text x="408" y="268">EXPORT DOCK</text>
+            <text x="382" y="298">PALLET BAY</text>
+            <rect class="pallet" x="468" y="318" width="116" height="52" />
+            <text x="478" y="348">1165</text>
+          </g>
+        </svg>
+        <div class="specs" id="room-specs"></div>
+      </div>
+    </section>
+
+    <section class="archive" id="archive">
+      <div class="archive-head">
+        <div>
+          <p class="kicker">Archive</p>
+          <h2>Board, chosen slowly.</h2>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="units">
+          <button type="button" class="active" data-unit="mm">mm</button>
+          <button type="button" data-unit="cm">cm</button>
+        </div>
+      </div>
+      <div class="archive-grid" id="archive-grid"></div>
+    </section>
+
+    <footer class="foot">
+      <p>Cartonwright · Albury Wodonga · placeholder editorial preview</p>
+      <p><a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a> · Australian law drafts</p>
+    </footer>
+
+    <div class="drawer-back" id="drawer-back" hidden></div>
+    <aside class="drawer" id="drawer" hidden>
+      <header>
+        <p class="kicker">Quote</p>
+        <button type="button" id="close-quote">Close</button>
+      </header>
+      <h2>A calm docket.</h2>
+      <div id="drawer-lines"></div>
+      <div class="drawer-actions">
+        <button type="button" id="copy-brief">Copy brief</button>
+        <button type="button" id="download-brief">Download .txt</button>
+      </div>
+    </aside>
+
+    <script src="../shared/quote.js"></script>
+    <script src="../shared/catalog.js"></script>
+    <script src="./editorial.js"></script>
+    <script src="../shared/switcher.js" data-base="../" data-current="editorial"></script>
+  </body>
+</html>

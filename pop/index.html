@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#E08B2C" />
+    <meta name="description" content="Cartonwright Colour-Snap packaging moods for Albury Wodonga wet, dry, wine, export and gift cartons." />
+    <title>Cartonwright — Colour-Snap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./pop.css" />
+    <link rel="stylesheet" href="../shared/switcher.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../">CARTONWRIGHT</a>
+      <nav>
+        <a href="#builder">BUILD</a>
+        <a href="#catalog">CATALOG</a>
+        <button type="button" id="open-quote">QUOTE <span id="quote-count">0</span></button>
+      </nav>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="wipe" id="wipe"></div>
+      <p class="hero-kicker">ALBURY WODONGA · WET &amp; DRY · DOMESTIC &amp; EXPORT</p>
+      <h1 class="backdrop" id="headline">DRY<br />KRAFT</h1>
+      <div class="hero-stage">
+        <img id="hero-box" src="../inspo-assets/pop-hero-open-box-cutout.webp" alt="Open kraft carton" />
+        <div class="orbit" id="orbit">
+          <span class="tag" data-depth="0.04">44 ECT</span>
+          <span class="tag" data-depth="0.07">WET-LOCK</span>
+          <span class="tag" data-depth="0.05">AU PALLET</span>
+          <span class="tag" data-depth="0.08">GIFT READY</span>
+        </div>
+      </div>
+      <div class="moods" id="moods" role="tablist" aria-label="Packaging moods"></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <section class="builder" id="builder">
+      <p class="kicker">GOMA / STACK IT</p>
+      <h2>PACK IT <em>your way</em></h2>
+      <div class="builder-stage">
+        <div class="build-col" id="item-cards"></div>
+        <div class="build-center">
+          <img id="build-box" src="../inspo-assets/pop-hero-open-box-cutout.webp" alt="Configurable carton" />
+          <div class="pops" id="pops"></div>
+          <p class="build-readout" id="build-readout">Open kraft · choose cargo</p>
+        </div>
+        <div class="build-col" id="finish-cards"></div>
+      </div>
+      <div class="build-meta" id="build-meta"></div>
+      <button class="cta" id="add-pack" type="button">ADD PACK TO QUOTE</button>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="catalog-head">
+        <h2>CARTON CATALOG</h2>
+        <div class="filters" id="filters"></div>
+        <div class="units">
+          <button type="button" class="active" data-unit="mm">mm</button>
+          <button type="button" data-unit="cm">cm</button>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <footer class="foot">
+      <p>Placeholder Cartonwright preview for Albury Wodonga. Not a trading site.</p>
+      <p><a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a> · Australian law drafts</p>
+    </footer>
+
+    <div class="drawer-back" id="drawer-back" hidden></div>
+    <aside class="drawer" id="drawer" hidden>
+      <header>
+        <h2>QUOTE DRAWER</h2>
+        <button type="button" id="close-quote">CLOSE</button>
+      </header>
+      <div id="drawer-lines"></div>
+      <div class="drawer-actions">
+        <button type="button" id="copy-brief">COPY BRIEF</button>
+        <button type="button" id="download-brief">DOWNLOAD .TXT</button>
+      </div>
+    </aside>
+
+    <script src="../shared/quote.js"></script>
+    <script src="../shared/catalog.js"></script>
+    <script src="./pop.js"></script>
+    <script src="../shared/switcher.js" data-base="../" data-current="pop"></script>
+  </body>
+</html>
